@@ -6,7 +6,9 @@ a clinical study report, listings, figures, statistics and QC, on the public CDI
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/datastep-labs/sapling-sas-lab?quickstart=1)
 
-1. Click the button and sign in to GitHub (a free account is enough).
+Or open this link: <https://codespaces.new/datastep-labs/sapling-sas-lab?quickstart=1>
+
+1. Click the button or the link and sign in to GitHub (a free account is enough).
 2. Wait a minute or two. VS Code opens in your browser with DataStep Studio, the book's programs and the lab
    [START-HERE.md](START-HERE.md).
 3. Connect to your free [SAS OnDemand for Academics](https://welcome.oda.sas.com) account and follow the book.
