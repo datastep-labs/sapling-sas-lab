@@ -1,0 +1,4 @@
+# the tables, listings, figures and numbers files SAS writes come back here from SAS OnDemand
+out/
+# SAS data sets stay on the SAS server; none belongs in the lab
+*.sas7bdat

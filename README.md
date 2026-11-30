@@ -1,0 +1,44 @@
+# Sapling SAS macros: the lab
+
+Learn the Sapling SAS macros for clinical trials in your browser, with the programs of the free book
+[Sapling SAS macros](https://sapling-sas-book.pages.dev/) and **DataStep Studio**: ADSL, ADVS and ADAE, the tables of
+a clinical study report, listings, figures, statistics and QC, on the public CDISC pilot study.
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/datastep-labs/sapling-sas-lab?quickstart=1)
+
+1. Click the button and sign in to GitHub (a free account is enough).
+2. Wait a minute or two. VS Code opens in your browser with DataStep Studio, the book's programs and the lab
+   [START-HERE.md](START-HERE.md).
+3. Connect to your free [SAS OnDemand for Academics](https://welcome.oda.sas.com) account and follow the book.
+
+You install nothing on your computer. Each free GitHub account includes a monthly amount of codespace time, and
+without a payment method you are never charged.
+
+## What is in here
+
+| Folder or file | What |
+|---|---|
+| [START-HERE.md](START-HERE.md) | Connect to SAS OnDemand and run the first program |
+| [programs/](programs/) | The program of each chapter, named by chapter (`06_adsl.sas` is chapter 6); in a chapter, the file order is the run order |
+| [solutions/](solutions/) | The solutions of the exercises, one program per chapter |
+| [sdtm/](sdtm/), [reference/](reference/) | The study data as SAS transport files: the SDTM, and the reference ADaM data sets for the QC chapter |
+| `.devcontainer/` | The setup of the codespace: Python, Java, SASPy and DataStep Studio |
+
+This folder is the study folder. Every program starts with `%LET spl_root = ..;`: DataStep Studio copies the folder
+to your SAS OnDemand home when you run a program (project sync), and SAS starts in the program's folder, so `..` is
+this folder on the server. The tables, listings and figures SAS writes come back into `out/`. You copy no data by
+hand.
+
+The programs were run with Sapling macros 1.10.0 in DataStep Studio on SAS OnDemand before the book was published.
+
+## The data
+
+The data are the subjects of the CDISC pilot study, from the R packages
+[pharmaversesdtm](https://cran.r-project.org/package=pharmaversesdtm) and
+[pharmaverseadam](https://cran.r-project.org/package=pharmaverseadam) (Apache License 2.0). They are public test data,
+not the data of a real study.
+
+## On your own computer
+
+Install [VS Code](https://code.visualstudio.com/) and the extension **DataStep Studio for SAS** from the Extensions
+view, then clone or download this repository and open its folder. Chapter 3 of the book explains each step.

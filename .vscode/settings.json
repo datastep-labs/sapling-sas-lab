@@ -1,0 +1,4 @@
+{
+  // the Sapling macros in every new SAS session: the programs call %describe, %freq ... without a question first
+  "datastepStudio.saplingMacros.load": "always"
+}
