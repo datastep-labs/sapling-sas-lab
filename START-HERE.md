@@ -63,6 +63,17 @@ Open [programs/06_adsl.sas](programs/06_adsl.sas) and press **F4**.
 **Libraries** view on the right, open **ADAM**, and double-click **ADSL**: the data set opens in the data viewer.
 Press **?** there to see every key.
 
+## Stop 4: play with any macro (as long as you like)
+
+Open the folder [macros/](macros/): one program per macro, 65 in all, listed with what each macro does in
+[macros/README.md](macros/README.md). Open one, for example [macros/describe.sas](macros/describe.sas), and press
+**F4**.
+
+**What you should see:** the log ends without an ERROR, and **SAS Output** shows the first rows of the result. At the
+end of the program, every parameter of the macro is listed with its default: change one in the call, press **F4**
+again, and see what changes. Each program runs alone, on the example data of the macros; the first one you run reads
+that data (a few seconds).
+
 ---
 
 ## Go on with the book

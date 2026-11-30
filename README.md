@@ -23,6 +23,7 @@ without a payment method you are never charged.
 | [START-HERE.md](START-HERE.md) | Connect to SAS OnDemand and run the first program |
 | [programs/](programs/) | The program of each chapter, named by chapter (`06_adsl.sas` is chapter 6); in a chapter, the file order is the run order |
 | [solutions/](solutions/) | The solutions of the exercises, one program per chapter |
+| [macros/](macros/) | One program per macro, to play with: run it, change a parameter, run it again. Each runs alone, on the example data of the macros |
 | [sdtm/](sdtm/), [reference/](reference/) | The study data as SAS transport files: the SDTM, and the reference ADaM data sets for the QC chapter |
 | `.devcontainer/` | The setup of the codespace: Python, Java, SASPy and DataStep Studio |
 
@@ -38,7 +39,9 @@ The programs were run with Sapling macros 1.10.0 in DataStep Studio on SAS OnDem
 The data are the subjects of the CDISC pilot study, from the R packages
 [pharmaversesdtm](https://cran.r-project.org/package=pharmaversesdtm) and
 [pharmaverseadam](https://cran.r-project.org/package=pharmaverseadam) (Apache License 2.0). They are public test data,
-not the data of a real study.
+not the data of a real study. The chapters use `sdtm/` and `reference/`; the programs of `macros/` use the example
+data of the macros in `macros/data/`, the same subjects as the reference on the
+[sapling-sas site](https://datastep-labs.github.io/sapling-sas/).
 
 ## On your own computer
 
