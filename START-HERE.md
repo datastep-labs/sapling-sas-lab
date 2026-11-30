@@ -3,7 +3,7 @@
 > **You see this page as plain text?** Press **Ctrl+Shift+V** (on a Mac **Cmd+Shift+V**) to read it formatted, with
 > links you can click.
 
-This is the lab for the free book [Sapling SAS macros](https://sapling-sas-book.pages.dev/). Everything is ready in
+This is the lab for the free book [Sapling SAS macros](https://datastep-studio.pages.dev/sapling-book/). Everything is ready in
 this window: **DataStep Studio**, the **Sapling macros**, the **programs of the book** and the **study data**. You
 install nothing, and you copy no data by hand.
 
@@ -79,7 +79,7 @@ that data (a few seconds).
 ## Go on with the book
 
 The programs are named by chapter: `06_adsl.sas` belongs to chapter 6, and in a chapter the file order is the run
-order. Read a chapter in the [book](https://sapling-sas-book.pages.dev/), type its program yourself or open it here,
+order. Read a chapter in the [book](https://datastep-studio.pages.dev/sapling-book/), type its program yourself or open it here,
 and run it. The solutions of the exercises are in [solutions/](solutions/), one program per chapter. Each program
 assigns the libraries it needs. A chapter uses the data sets of the chapters before it, and they stay in your SAS
 OnDemand home: run the chapters in order once, then start any chapter in a new SAS session. Every program ran in

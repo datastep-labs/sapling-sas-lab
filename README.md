@@ -1,7 +1,7 @@
 # Sapling SAS macros: the lab
 
 Learn the Sapling SAS macros for clinical trials in your browser, with the programs of the free book
-[Sapling SAS macros](https://sapling-sas-book.pages.dev/) and **DataStep Studio**: ADSL, ADVS and ADAE, the tables of
+[Sapling SAS macros](https://datastep-studio.pages.dev/sapling-book/) and **DataStep Studio**: ADSL, ADVS and ADAE, the tables of
 a clinical study report, listings, figures, statistics and QC, on the public CDISC pilot study.
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/datastep-labs/sapling-sas-lab?quickstart=1)
