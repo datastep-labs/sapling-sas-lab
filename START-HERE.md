@@ -65,8 +65,14 @@ Press **?** there to see every key.
 
 ## Stop 4: play with any macro (as long as you like)
 
-Open the folder [macros/](macros/): one program per macro, 65 in all, listed with what each macro does in
-[macros/README.md](macros/README.md). Open one, for example [macros/describe.sas](macros/describe.sas), and press
+[Read the definition of `%describe`](https://github.com/datastep-labs/sapling-sas/blob/main/macros/describe.sas#L146) in the **sapling-sas** library.
+The files here in **sapling-sas-lab** show you how to call the macros.
+
+**Production use requires a paid Sapling license.** [Contact DataStep Labs](mailto:datastep.studio@gmail.com) for pricing.
+If your version grants free use during [Early Access](https://github.com/datastep-labs/sapling-sas/blob/main/LICENSE), that exception lasts until your entitlement ends.
+
+Open the folder [macro-examples/](macro-examples/): one program per macro, 65 in all, listed with what each macro does in
+[macro-examples/README.md](macro-examples/README.md). Open one, for example [macro-examples/describe.sas](macro-examples/describe.sas), and press
 **F4**.
 
 **What you should see:** the log ends without an ERROR, and **SAS Output** shows the first rows of the result. At the

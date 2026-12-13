@@ -4,6 +4,18 @@ Learn the Sapling SAS macros for clinical trials in your browser, with the progr
 [Sapling SAS macros](https://datastep-studio.pages.dev/sapling-book/) and **DataStep Studio**: ADSL, ADVS and ADAE, the tables of
 a clinical study report, listings, figures, statistics and QC, on the public CDISC pilot study.
 
+## Definitions and examples
+
+- **Read the definition** in [sapling-sas](https://github.com/datastep-labs/sapling-sas/tree/main). [Browse all macro definitions](https://github.com/datastep-labs/sapling-sas/tree/main/macros). For example, [`%MACRO describe`](https://github.com/datastep-labs/sapling-sas/blob/main/macros/describe.sas#L146) defines the calculation.
+- **Run the example** in [macro-examples/](macro-examples/). [`macro-examples/describe.sas`](macro-examples/describe.sas) calls `%describe` on sample data.
+
+[Find all 65 definitions and examples in the book](https://datastep-studio.pages.dev/sapling-book/appendix/macros/).
+
+**Production use requires a paid Sapling license.** [Contact DataStep Labs](mailto:datastep.studio@gmail.com) for pricing.
+If your version grants free use during [Early Access](https://github.com/datastep-labs/sapling-sas/blob/main/LICENSE), that exception lasts until your entitlement ends.
+
+## Open the lab
+
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/datastep-labs/sapling-sas-lab?quickstart=1)
 
 Or open this link: <https://codespaces.new/datastep-labs/sapling-sas-lab?quickstart=1>
@@ -23,7 +35,7 @@ without a payment method you are never charged.
 | [START-HERE.md](START-HERE.md) | Connect to SAS OnDemand and run the first program |
 | [programs/](programs/) | The program of each chapter, named by chapter (`06_adsl.sas` is chapter 6); in a chapter, the file order is the run order |
 | [solutions/](solutions/) | The solutions of the exercises, one program per chapter |
-| [macros/](macros/) | One program per macro, to play with: run it, change a parameter, run it again. Each runs alone, on the example data of the macros |
+| [macro-examples/](macro-examples/) | One program per macro, to play with: run it, change a parameter, run it again. Each runs alone, on the example data of the macros |
 | [sdtm/](sdtm/), [reference/](reference/) | The study data as SAS transport files: the SDTM, and the reference ADaM data sets for the QC chapter |
 | `.devcontainer/` | The setup of the codespace: Python, Java, SASPy and DataStep Studio |
 
@@ -39,8 +51,8 @@ The programs were run with Sapling macros 1.10.0 in DataStep Studio on SAS OnDem
 The data are the subjects of the CDISC pilot study, from the R packages
 [pharmaversesdtm](https://cran.r-project.org/package=pharmaversesdtm) and
 [pharmaverseadam](https://cran.r-project.org/package=pharmaverseadam) (Apache License 2.0). They are public test data,
-not the data of a real study. The chapters use `sdtm/` and `reference/`; the programs of `macros/` use the example
-data of the macros in `macros/data/`, the same subjects as the reference on the
+not the data of a real study. The chapters use `sdtm/` and `reference/`; the programs of `macro-examples/` use the example
+data of the macros in `macro-examples/data/`, the same subjects as the reference on the
 [sapling-sas site](https://datastep-labs.github.io/sapling-sas/).
 
 ## On your own computer
