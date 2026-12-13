@@ -6,6 +6,10 @@ a clinical study report, listings, figures, statistics and QC, on the public CDI
 
 ## Try a metadata change
 
+[Watch the two-minute walkthrough](https://datastep-studio.pages.dev/sapling-book/workshop/) · [Download the free teaching bundle](https://datastep-studio.pages.dev/sapling-book/workshop/#downloads) · [Open the browser editor](https://datastep-studio.pages.dev/sapling-book/workshop/editor.html)
+
+These exercises use Sapling SAS **1.11.0**. If your SAS log shows 1.10.0, use the [standalone starter](https://datastep-studio.pages.dev/sapling-book/workshop/#downloads) in a fresh session. It includes the matching SAS library and the public pilot data.
+
 [Build four analysis datasets](adam-workshop/) from the SDTM files. Change a single event interval, inspect the generated SAS and use a separate program to find four differences. [Explore the three results in the book](https://datastep-studio.pages.dev/sapling-book/adam/09-rule-workshop/) or [open the field dictionary](https://datastep-labs.github.io/sapling-sas/adam/metadata/).
 
 [Look up an analysis variable](https://datastep-labs.github.io/sapling-sas/adam/variables/) or [download the printable field guide](https://datastep-studio.pages.dev/sapling-book/workshop/Sapling-ADaM-Field-Guide.pdf) with its review worksheet.

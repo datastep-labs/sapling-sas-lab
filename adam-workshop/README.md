@@ -6,7 +6,7 @@ This lab uses the six public CDISCPILOT01 XPT files. It builds single-period exa
 
 ## Start with the rule sheet
 
-1. Open **ADaM rule editor.html** in the standalone starter, or run **Sapling → Draft ADaM Program from a Plan → Open visual rule editor** in DataStep Studio.
+1. Open **ADaM rule editor.html** in the standalone starter. In DataStep Studio builds that offer **Sapling → Draft ADaM Program from a Plan**, you can also choose **Open visual rule editor**. DataStep Studio 1.0.0 bundles the older Sapling library. The standalone starter has its own 1.11.0 loader.
 2. Select **Adverse events**. The pilot starts at 30 days. Change **Days after last dose** to **7** and review the highlighted `days=7` call. Choose **Changes** to see what the edit affected.
 3. Save the rules and SAS separately. **Save rules** preserves decisions for the next edit. **Save SAS** creates a complete `derive.sas`. In the VS Code panel, **Open rules** and **Open SAS** open untitled documents. Save them under new filenames.
 4. To resume, use **Open files** and select a `study.adam-plan.json` plus `columns.csv`. Compare your result to `window-7/derive.sas`. The 30-day and 14-day variants are included for comparison.
