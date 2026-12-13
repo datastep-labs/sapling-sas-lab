@@ -68,7 +68,7 @@ Press **?** there to see every key.
 [Read the definition of `%describe`](https://github.com/datastep-labs/sapling-sas/blob/main/macros/describe.sas#L146) in the **sapling-sas** library.
 The files here in **sapling-sas-lab** show you how to call the macros.
 
-**Production use requires a paid Sapling license.** [Contact DataStep Labs](mailto:datastep.studio@gmail.com) for pricing.
+**Production use requires a paid Sapling license.** For pricing, contact DataStep Labs at [datastep.studio@gmail.com](mailto:datastep.studio@gmail.com).
 If your version grants free use during [Early Access](https://github.com/datastep-labs/sapling-sas/blob/main/LICENSE), that exception lasts until your entitlement ends.
 
 Open the folder [macro-examples/](macro-examples/): one program per macro, 65 in all, listed with what each macro does in

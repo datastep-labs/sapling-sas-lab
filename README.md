@@ -11,7 +11,7 @@ a clinical study report, listings, figures, statistics and QC, on the public CDI
 
 [Find all 65 definitions and examples in the book](https://datastep-studio.pages.dev/sapling-book/appendix/macros/).
 
-**Production use requires a paid Sapling license.** [Contact DataStep Labs](mailto:datastep.studio@gmail.com) for pricing.
+**Production use requires a paid Sapling license.** For pricing, contact DataStep Labs at [datastep.studio@gmail.com](mailto:datastep.studio@gmail.com).
 If your version grants free use during [Early Access](https://github.com/datastep-labs/sapling-sas/blob/main/LICENSE), that exception lasts until your entitlement ends.
 
 ## Open the lab

@@ -2,7 +2,7 @@
 
 Choose **Example** to run a call in the lab or **Definition** to read the macro in [sapling-sas](https://github.com/datastep-labs/sapling-sas/tree/main/macros).
 
-**Production use requires a paid Sapling license.** [Contact DataStep Labs](mailto:datastep.studio@gmail.com) for pricing.
+**Production use requires a paid Sapling license.** For pricing, contact DataStep Labs at [datastep.studio@gmail.com](mailto:datastep.studio@gmail.com).
 If your version grants free use during [Early Access](https://github.com/datastep-labs/sapling-sas/blob/main/LICENSE), that exception lasts until your entitlement ends.
 
 One program per macro of the Sapling library, on the example data of the macros (`data/`). Open one, run it (**F4**),
