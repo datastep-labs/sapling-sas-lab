@@ -1,0 +1,40 @@
+{
+  "status": "STRUCTURAL_CHECKS_PASSED",
+  "fingerprint": "d25af271c2dd53bbe2c22ae9a0c0719e04f0e151c397404c7f4ff292e930c3bc",
+  "summary": [
+    {
+      "dataset": "ADAE",
+      "sourceRows": 1191,
+      "analysisRows": 1191,
+      "excluded": 0,
+      "checks": 1191,
+      "failures": 0
+    },
+    {
+      "dataset": "ADLB",
+      "sourceRows": 3628,
+      "analysisRows": 3628,
+      "excluded": 0,
+      "checks": 3628,
+      "failures": 0
+    },
+    {
+      "dataset": "ADSL",
+      "sourceRows": 306,
+      "analysisRows": 306,
+      "excluded": 0,
+      "checks": 306,
+      "failures": 0
+    },
+    {
+      "dataset": "ADVS",
+      "sourceRows": 16415,
+      "analysisRows": 16410,
+      "excluded": 5,
+      "checks": 16410,
+      "failures": 0
+    }
+  ],
+  "next": "Review exclusions, confirm the source snapshot and independently compare the values.",
+  "review": "Independent review required. No SAS submitted and no production approval granted."
+}

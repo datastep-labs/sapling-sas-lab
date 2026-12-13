@@ -1,0 +1,72 @@
+{
+  "version": "1.11.0",
+  "study": "CDISCPILOT01",
+  "subjects": {
+    "rows": 306,
+    "safety": 254,
+    "other": 52,
+    "endFromStart": 6
+  },
+  "findings": {
+    "advs": {
+      "rows": 16410,
+      "parameters": {
+        "DBPSTD": 5469,
+        "DBPSUP": 2736,
+        "SBPSTD": 5469,
+        "SBPSUP": 2736
+      },
+      "baselines": 1016,
+      "changes": 13390,
+      "selected": 6306
+    },
+    "adlb": {
+      "rows": 3628,
+      "parameters": {
+        "ALT": 1814,
+        "AST": 1814
+      },
+      "baselines": 508,
+      "changes": 3068,
+      "selected": 2984
+    }
+  },
+  "windows": [
+    {
+      "days": 30,
+      "subjects": 217,
+      "withLateOnset": 3,
+      "total": 1191,
+      "yes": 1116,
+      "no": 49,
+      "unknown": 26,
+      "changed": 0
+    },
+    {
+      "days": 14,
+      "subjects": 217,
+      "withLateOnset": 3,
+      "total": 1191,
+      "yes": 1116,
+      "no": 49,
+      "unknown": 26,
+      "changed": 0
+    },
+    {
+      "days": 7,
+      "subjects": 216,
+      "withLateOnset": 3,
+      "total": 1191,
+      "yes": 1112,
+      "no": 53,
+      "unknown": 26,
+      "changed": 4
+    }
+  ],
+  "changesAfterLastDose": [
+    13,
+    14,
+    14,
+    14
+  ]
+}

@@ -71,7 +71,7 @@ The files here in **sapling-sas-lab** show you how to call the macros.
 **Production use requires a paid Sapling license.** For pricing, contact DataStep Labs at [datastep.studio@gmail.com](mailto:datastep.studio@gmail.com).
 If your version grants free use during [Early Access](https://github.com/datastep-labs/sapling-sas/blob/main/LICENSE), that exception lasts until your entitlement ends.
 
-Open the folder [macro-examples/](macro-examples/): one program per macro, 65 in all, listed with what each macro does in
+Open the folder [macro-examples/](macro-examples/): one program per macro, 75 in all, listed with what each macro does in
 [macro-examples/README.md](macro-examples/README.md). Open one, for example [macro-examples/describe.sas](macro-examples/describe.sas), and press
 **F4**.
 
@@ -106,3 +106,11 @@ DataStep Studio on SAS OnDemand before the book was published, so you should get
   the F keys may need **fn** (for example **fn+F4**).
 * **The license of the macros.** The Sapling macros are source-available, not open source: their license is on the
   [sapling-sas site](https://datastep-labs.github.io/sapling-sas/).
+
+## Check a result
+
+Start a fresh SAS session, load Sapling and run [qc/describe.sas](qc/describe.sas). Compare the expected values with the observed values in WORK.QC_RESULTS. The [QC index](qc/) links each check to its example and definition. For the SDTM workflow, start with [adam_adsl.sas](macro-examples/adam_adsl.sas) and [its QC exercise](qc/adam_adsl.sas).
+
+## Change one ADaM rule
+
+Try [the interactive event workshop](https://datastep-studio.pages.dev/sapling-book/adam/09-rule-workshop/). No SAS connection is needed to explore its recorded runs. Then use [adam-workshop/](adam-workshop/) in a new session to reproduce the results and test the independent check. Keep these teaching decisions separate from the original chapter programs.

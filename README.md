@@ -4,12 +4,19 @@ Learn the Sapling SAS macros for clinical trials in your browser, with the progr
 [Sapling SAS macros](https://datastep-studio.pages.dev/sapling-book/) and **DataStep Studio**: ADSL, ADVS and ADAE, the tables of
 a clinical study report, listings, figures, statistics and QC, on the public CDISC pilot study.
 
-## Definitions and examples
+## Try a metadata change
+
+[Build four analysis datasets](adam-workshop/) from the SDTM files. Change a single event interval, inspect the generated SAS and use a separate program to find four differences. [Explore the three results in the book](https://datastep-studio.pages.dev/sapling-book/adam/09-rule-workshop/) or [open the field dictionary](https://datastep-labs.github.io/sapling-sas/adam/metadata/).
+
+[Look up an analysis variable](https://datastep-labs.github.io/sapling-sas/adam/variables/) or [download the printable field guide](https://datastep-studio.pages.dev/sapling-book/workshop/Sapling-ADaM-Field-Guide.pdf) with its review worksheet.
+
+## Definitions, examples and quality checks
 
 - **Read the definition** in [sapling-sas](https://github.com/datastep-labs/sapling-sas/tree/main). [Browse all macro definitions](https://github.com/datastep-labs/sapling-sas/tree/main/macros). For example, [`%MACRO describe`](https://github.com/datastep-labs/sapling-sas/blob/main/macros/describe.sas#L146) defines the calculation.
 - **Run the example** in [macro-examples/](macro-examples/). [`macro-examples/describe.sas`](macro-examples/describe.sas) calls `%describe` on sample data.
+- **Check the answer** with [qc/describe.sas](qc/describe.sas). The [QC folder](qc/) has a separate exercise for every macro. Each exercise needs a fresh SAS session.
 
-[Find all 65 definitions and examples in the book](https://datastep-studio.pages.dev/sapling-book/appendix/macros/).
+[Find all 75 definitions, examples and QC programs in the book](https://datastep-studio.pages.dev/sapling-book/appendix/macros/).
 
 **Production use requires a paid Sapling license.** For pricing, contact DataStep Labs at [datastep.studio@gmail.com](mailto:datastep.studio@gmail.com).
 If your version grants free use during [Early Access](https://github.com/datastep-labs/sapling-sas/blob/main/LICENSE), that exception lasts until your entitlement ends.
@@ -36,15 +43,17 @@ without a payment method you are never charged.
 | [programs/](programs/) | The program of each chapter, named by chapter (`06_adsl.sas` is chapter 6); in a chapter, the file order is the run order |
 | [solutions/](solutions/) | The solutions of the exercises, one program per chapter |
 | [macro-examples/](macro-examples/) | One program per macro, to play with: run it, change a parameter, run it again. Each runs alone, on the example data of the macros |
+| [adam-workshop/](adam-workshop/) | Edit decisions and compare ADSL, ADAE, ADVS and ADLB runs |
+| [qc/](qc/) | Check an expected answer and inspect the results in WORK.QC_RESULTS |
 | [sdtm/](sdtm/), [reference/](reference/) | The study data as SAS transport files: the SDTM, and the reference ADaM data sets for the QC chapter |
 | `.devcontainer/` | The setup of the codespace: Python, Java, SASPy and DataStep Studio |
 
-This folder is the study folder. Every program starts with `%LET spl_root = ..;`: DataStep Studio copies the folder
+This folder is the study folder. Chapter programs start with `%LET spl_root = ..;`: DataStep Studio copies the folder
 to your SAS OnDemand home when you run a program (project sync), and SAS starts in the program's folder, so `..` is
 this folder on the server. The tables, listings and figures SAS writes come back into `out/`. You copy no data by
 hand.
 
-The programs were run with Sapling macros 1.10.0 in DataStep Studio on SAS OnDemand before the book was published.
+The examples and QC programs target Sapling macros 1.11.0. The book’s original chapter runs used version 1.10.0.
 
 ## The data
 

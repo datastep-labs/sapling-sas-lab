@@ -1,0 +1,417 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Sapling ADaM derivation plan",
+  "type": "object",
+  "description": "Local rule sheet. Verify all decisions, test data and approve independently before use.",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "sapling-adam/1"
+    },
+    "study": {
+      "type": "string",
+      "maxLength": 40,
+      "minLength": 1,
+      "description": "Exact source STUDYID.",
+      "pattern": "^[A-Za-z0-9_.-]+$"
+    },
+    "library": {
+      "type": "string",
+      "maxLength": 8,
+      "minLength": 1,
+      "description": "Read-only source libref. Assign it before executing the draft.",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,7}$"
+    },
+    "periods": {
+      "const": 1,
+      "description": "Set to 1 after verifying a single treatment period."
+    },
+    "planDigest": {
+      "type": "string",
+      "maxLength": 64,
+      "minLength": 0,
+      "description": "SHA-256 of the imported source text, or empty.",
+      "pattern": "^(?:[a-f0-9]{64})?$"
+    },
+    "cues": {
+      "type": "array",
+      "maxItems": 100,
+      "description": "Navigation aids from selected plan text.",
+      "items": {
+        "type": "object",
+        "description": "A local cue. It does not choose an analysis rule.",
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "description": "Topic"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "passage": {
+            "type": "string",
+            "maxLength": 240,
+            "minLength": 1,
+            "description": "Text for local review only."
+          }
+        },
+        "required": [
+          "field",
+          "line",
+          "passage"
+        ]
+      }
+    },
+    "exposure": {
+      "type": "object",
+      "description": "Subject derivations from DM and EX.",
+      "additionalProperties": false,
+      "properties": {
+        "doses": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "positive-or-listed-zero",
+            "all"
+          ],
+          "description": "Which EX rows qualify for treatment dates?"
+        },
+        "zeroDoseTreatments": {
+          "type": "array",
+          "maxItems": 20,
+          "description": "Only for positive-or-listed-zero.",
+          "items": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "description": "Exact EXTRT for an eligible zero dose."
+          }
+        },
+        "endRule": {
+          "type": "string",
+          "enum": [
+            "require",
+            "start"
+          ],
+          "description": "Require complete EXENDTC, or use EXSTDTC only when the end is entirely absent."
+        },
+        "safety": {
+          "type": "string",
+          "enum": [
+            "none",
+            "exposed"
+          ],
+          "description": "Omit SAFFL or derive it from qualifying exposure."
+        },
+        "planned": {
+          "type": "string",
+          "maxLength": 32,
+          "minLength": 1,
+          "description": "DM column defining planned treatment",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,31}$"
+        },
+        "actual": {
+          "type": "string",
+          "maxLength": 32,
+          "minLength": 1,
+          "description": "DM column defining actual treatment",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,31}$"
+        },
+        "basis": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 1,
+          "description": "Cite the SAP, protocol or specification section defining this choice. Do not enter code."
+        }
+      },
+      "required": [
+        "doses",
+        "zeroDoseTreatments",
+        "endRule",
+        "safety",
+        "planned",
+        "actual",
+        "basis"
+      ]
+    },
+    "adverseEvents": {
+      "type": "object",
+      "description": "The onset rule cannot represent worsening, multiple periods or causality.",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "skip",
+            "dates",
+            "onset"
+          ],
+          "description": "Omit ADAE, calculate dates only, or also apply an inclusive onset window."
+        },
+        "days": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 99999,
+          "description": "Days after last treatment. Set null for skip or dates."
+        },
+        "basis": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 1,
+          "description": "Cite the SAP, protocol or specification section defining this choice. Do not enter code."
+        }
+      },
+      "required": [
+        "mode",
+        "days",
+        "basis"
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "maxItems": 500,
+      "description": "Use [] when only subject or event data are required.",
+      "items": {
+        "type": "object",
+        "description": "Single-period observed findings. Each domain generates AD followed by its domain code.",
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string",
+            "maxLength": 2,
+            "minLength": 1,
+            "description": "Two-letter uppercase SDTM domain.",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "numeric",
+              "character"
+            ],
+            "description": "Numeric uses --STRESN and character uses --STRESC."
+          },
+          "qualifier": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 0,
+            "description": "Column for an optional qualifier such as VSPOS, or an empty string."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "listed-tests",
+              "all-records"
+            ],
+            "description": "Limit input to listed tests or require mappings for every retained row."
+          },
+          "missingResults": {
+            "type": "string",
+            "enum": [
+              "keep",
+              "exclude"
+            ],
+            "description": "Choose how to handle missing standardized results."
+          },
+          "parameters": {
+            "type": "array",
+            "maxItems": 500,
+            "description": "Populate every selected combination.",
+            "items": {
+              "type": "object",
+              "description": "One key per source test, standardized unit and optional qualifier.",
+              "additionalProperties": false,
+              "properties": {
+                "test": {
+                  "type": "string",
+                  "maxLength": 8,
+                  "minLength": 1,
+                  "description": "Exact --TESTCD"
+                },
+                "unit": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "minLength": 0,
+                  "description": "Exact standardized unit. Empty only for unitless results."
+                },
+                "qualifierValue": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "minLength": 0,
+                  "description": "Exact qualifier value, or empty when no qualifier is used."
+                },
+                "code": {
+                  "type": "string",
+                  "maxLength": 8,
+                  "minLength": 1,
+                  "description": "Uppercase SAS code of up to eight characters.",
+                  "pattern": "^[A-Z_][A-Z0-9_]{0,7}$"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "description": "PARAM label including units and method where relevant"
+                }
+              },
+              "required": [
+                "test",
+                "unit",
+                "qualifierValue",
+                "code",
+                "label"
+              ]
+            },
+            "minItems": 1
+          },
+          "baseline": {
+            "type": "string",
+            "enum": [
+              "none",
+              "before-day-1",
+              "through-day-1"
+            ],
+            "description": "For numeric observations only. Choose the latest eligible result, then highest sequence. Change starts after the cutoff."
+          },
+          "windowTie": {
+            "type": "string",
+            "enum": [
+              "none",
+              "earlier",
+              "later"
+            ],
+            "description": "Closest nonmissing observation to target, then this day preference, then lowest sequence."
+          },
+          "visits": {
+            "type": "array",
+            "maxItems": 500,
+            "description": "Use an empty list with windowTie none.",
+            "items": {
+              "type": "object",
+              "description": "A disjoint visit window. The range can cross midnight before Day 1. Day 0 is invalid.",
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "description": "AVISIT label"
+                },
+                "number": {
+                  "type": "integer",
+                  "minimum": -99999,
+                  "maximum": 99999,
+                  "description": "AVISITN"
+                },
+                "low": {
+                  "type": "integer",
+                  "minimum": -99999,
+                  "maximum": 99999,
+                  "description": "First eligible day, inclusive"
+                },
+                "target": {
+                  "type": "integer",
+                  "minimum": -99999,
+                  "maximum": 99999,
+                  "description": "Preferred day"
+                },
+                "high": {
+                  "type": "integer",
+                  "minimum": -99999,
+                  "maximum": 99999,
+                  "description": "Last eligible day, inclusive"
+                }
+              },
+              "required": [
+                "name",
+                "number",
+                "low",
+                "target",
+                "high"
+              ]
+            }
+          },
+          "basis": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "description": "Cite the SAP, protocol or specification section defining this choice. Do not enter code."
+          }
+        },
+        "required": [
+          "domain",
+          "kind",
+          "qualifier",
+          "scope",
+          "missingResults",
+          "parameters",
+          "baseline",
+          "windowTie",
+          "visits",
+          "basis"
+        ]
+      }
+    },
+    "supplemental": {
+      "type": "array",
+      "maxItems": 500,
+      "description": "Optional SUPP domains. Use [] when none are required.",
+      "items": {
+        "type": "object",
+        "description": "One supplemental source per domain. DM is keyed by subject, other domains also require numeric --SEQ.",
+        "additionalProperties": false,
+        "properties": {
+          "domain": {
+            "type": "string",
+            "maxLength": 2,
+            "minLength": 1,
+            "description": "Two-letter uppercase SDTM domain.",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "names": {
+            "type": "array",
+            "maxItems": 50,
+            "description": "Selected QNAMs to pivot to character columns.",
+            "items": {
+              "type": "string",
+              "maxLength": 8,
+              "minLength": 1,
+              "description": "Uppercase SAS code of up to eight characters.",
+              "pattern": "^[A-Z_][A-Z0-9_]{0,7}$"
+            }
+          },
+          "basis": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "description": "Cite the SAP, protocol or specification section defining this choice. Do not enter code."
+          }
+        },
+        "required": [
+          "domain",
+          "names",
+          "basis"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "study",
+    "library",
+    "periods",
+    "planDigest",
+    "cues",
+    "exposure",
+    "adverseEvents",
+    "findings",
+    "supplemental"
+  ]
+}

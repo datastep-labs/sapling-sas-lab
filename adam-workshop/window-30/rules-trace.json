@@ -1,0 +1,513 @@
+[
+  {
+    "dataset": "ADSL",
+    "variables": "TRT01P TRT01A",
+    "source": "DM.ARM DM.ACTARM",
+    "rule": "Copy planned and actual treatment independently.",
+    "basis": "Pilot exercise only. Count positive doses and named placebo."
+  },
+  {
+    "dataset": "ADSL",
+    "variables": "TRTSDT TRTEDT FEXSEQ LEXSEQ",
+    "source": "EX.EXSTDTC EX.EXENDTC EX.EXSEQ",
+    "rule": "First start and last end among qualifying exposures. Missing end rule start. Selection exdose > 0 OR (exdose = 0 AND extrt IN ('PLACEBO'))",
+    "basis": "Pilot exercise only. Count positive doses and named placebo."
+  },
+  {
+    "dataset": "ADSL",
+    "variables": "TRTEDTF",
+    "source": "EX.EXENDTC EX.EXSTDTC EX.EXSEQ",
+    "rule": "Y only when the selected final exposure end was entirely imputed from its start. Leave observed ends blank.",
+    "basis": "Pilot exercise only. Count positive doses and named placebo."
+  },
+  {
+    "dataset": "ADSL",
+    "variables": "SAFFL",
+    "source": "EX",
+    "rule": "Y if at least one qualifying exposure, N otherwise.",
+    "basis": "Pilot exercise only. Count positive doses and named placebo."
+  },
+  {
+    "dataset": "ADAE",
+    "variables": "ASEQ TRTP TRTA TRTSDT TRTEDT",
+    "source": "AE.AESEQ ADSL.TRT01P ADSL.TRT01A ADSL.TRTSDT ADSL.TRTEDT",
+    "rule": "Sequence in AESEQ order within subject. Carry subject treatments and exposure dates independently.",
+    "basis": "Illustrative inclusive 30-day onset rule. No worsening assessment."
+  },
+  {
+    "dataset": "ADAE",
+    "variables": "ASTDT AENDT ASTDY AENDY",
+    "source": "AE.AESTDTC AE.AEENDTC ADSL.TRTSDT",
+    "rule": "Local complete dates. Relative day skips zero.",
+    "basis": "Illustrative inclusive 30-day onset rule. No worsening assessment."
+  },
+  {
+    "dataset": "ADAE",
+    "variables": "TRTEMFL TEUNKFL",
+    "source": "AE.AESTDTC ADSL.TRTSDT ADSL.TRTEDT",
+    "rule": "Onset within first exposure through last exposure plus 30 days inclusive. Flag indeterminate cases. No worsening assessment.",
+    "basis": "Illustrative inclusive 30-day onset rule. No worsening assessment."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "SBPSUP",
+    "source": "VS.VSSTRESN",
+    "rule": "Supine Systolic Blood Pressure (mmHg) from SYSBP, unit mmHg, VSPOS = SUPINE.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "DBPSUP",
+    "source": "VS.VSSTRESN",
+    "rule": "Supine Diastolic Blood Pressure (mmHg) from DIABP, unit mmHg, VSPOS = SUPINE.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "SBPSTD",
+    "source": "VS.VSSTRESN",
+    "rule": "Standing Systolic Blood Pressure (mmHg) from SYSBP, unit mmHg, VSPOS = STANDING.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "DBPSTD",
+    "source": "VS.VSSTRESN",
+    "rule": "Standing Diastolic Blood Pressure (mmHg) from DIABP, unit mmHg, VSPOS = STANDING.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "ASEQ TRTP TRTA TRTSDT TRTEDT",
+    "source": "VS.VSSEQ ADSL.TRT01P ADSL.TRT01A ADSL.TRTSDT ADSL.TRTEDT",
+    "rule": "Sequence in source order by source sequence within subject after selection. Carry subject treatments and exposure dates.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "PARAMCD PARAM AVAL ADT ADY SRCDOM SRCVAR SRCSEQ",
+    "source": "VS.VSSTRESN VS.VSDTC VS.VSSEQ",
+    "rule": "Observed rows. Scope all-records. Missing results exclude. Keep source sequence and local calendar date. No implicit unit conversion.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "ABLFL BASE CHG PCHG",
+    "source": "ADT ADY ASEQ AVAL",
+    "rule": "Last nonmissing result before day 1. Exclude missing days. Highest ASEQ breaks date ties. Change thereafter. Leave percent missing at zero baseline.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 1 (1). Target 8 within days 5 to 11 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 2 (2). Target 15 within days 12 to 18 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 3 (3). Target 22 within days 19 to 25 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 4 (4). Target 29 within days 26 to 32 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 5 (5). Target 36 within days 33 to 39 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 6 (6). Target 43 within days 40 to 46 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 7 (7). Target 50 within days 47 to 53 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 8 (8). Target 57 within days 54 to 60 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 9 (9). Target 64 within days 61 to 67 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 10 (10). Target 71 within days 68 to 74 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 11 (11). Target 78 within days 75 to 81 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 12 (12). Target 85 within days 82 to 88 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 13 (13). Target 92 within days 89 to 95 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 14 (14). Target 99 within days 96 to 102 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 15 (15). Target 106 within days 103 to 109 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 16 (16). Target 113 within days 110 to 116 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 17 (17). Target 120 within days 117 to 123 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 18 (18). Target 127 within days 124 to 130 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 19 (19). Target 134 within days 131 to 137 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 20 (20). Target 141 within days 138 to 144 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 21 (21). Target 148 within days 145 to 151 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 22 (22). Target 155 within days 152 to 158 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 23 (23). Target 162 within days 159 to 165 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 24 (24). Target 169 within days 166 to 172 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 25 (25). Target 176 within days 173 to 179 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 26 (26). Target 183 within days 180 to 186 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADVS",
+    "variables": "ANL01FL AWTDIFF AWRANGE AWU",
+    "source": "ADY ASEQ AVAL",
+    "rule": "Closest nonmissing result by subject, parameter and window. No day zero. Prefer the later day, then smallest sequence. Retain all rows.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "ALT",
+    "source": "LB.LBSTRESN",
+    "rule": "Alanine Aminotransferase (U/L) from ALT, unit U/L.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AST",
+    "source": "LB.LBSTRESN",
+    "rule": "Aspartate Aminotransferase (U/L) from AST, unit U/L.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "ASEQ TRTP TRTA TRTSDT TRTEDT",
+    "source": "LB.LBSEQ ADSL.TRT01P ADSL.TRT01A ADSL.TRTSDT ADSL.TRTEDT",
+    "rule": "Sequence in source order by source sequence within subject after selection. Carry subject treatments and exposure dates.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "PARAMCD PARAM AVAL ADT ADY SRCDOM SRCVAR SRCSEQ",
+    "source": "LB.LBSTRESN LB.LBDTC LB.LBSEQ",
+    "rule": "Observed rows. Scope all-records. Missing results keep. Keep source sequence and local calendar date. No implicit unit conversion.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "ABLFL BASE CHG PCHG",
+    "source": "ADT ADY ASEQ AVAL",
+    "rule": "Last nonmissing result before day 1. Exclude missing days. Highest ASEQ breaks date ties. Change thereafter. Leave percent missing at zero baseline.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 1 (1). Target 8 within days 5 to 11 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 2 (2). Target 15 within days 12 to 18 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 3 (3). Target 22 within days 19 to 25 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 4 (4). Target 29 within days 26 to 32 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 5 (5). Target 36 within days 33 to 39 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 6 (6). Target 43 within days 40 to 46 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 7 (7). Target 50 within days 47 to 53 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 8 (8). Target 57 within days 54 to 60 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 9 (9). Target 64 within days 61 to 67 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 10 (10). Target 71 within days 68 to 74 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 11 (11). Target 78 within days 75 to 81 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 12 (12). Target 85 within days 82 to 88 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 13 (13). Target 92 within days 89 to 95 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 14 (14). Target 99 within days 96 to 102 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 15 (15). Target 106 within days 103 to 109 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 16 (16). Target 113 within days 110 to 116 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 17 (17). Target 120 within days 117 to 123 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 18 (18). Target 127 within days 124 to 130 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 19 (19). Target 134 within days 131 to 137 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 20 (20). Target 141 within days 138 to 144 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 21 (21). Target 148 within days 145 to 151 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 22 (22). Target 155 within days 152 to 158 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 23 (23). Target 162 within days 159 to 165 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 24 (24). Target 169 within days 166 to 172 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 25 (25). Target 176 within days 173 to 179 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "AVISIT AVISITN AWTARGET AWLO AWHI",
+    "source": "ADY",
+    "rule": "Week 26 (26). Target 183 within days 180 to 186 inclusive.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  },
+  {
+    "dataset": "ADLB",
+    "variables": "ANL01FL AWTDIFF AWRANGE AWU",
+    "source": "ADY ASEQ AVAL",
+    "rule": "Closest nonmissing result by subject, parameter and window. No day zero. Prefer the later day, then smallest sequence. Retain all rows.",
+    "basis": "Teaching example only. Observed result, prior day baseline, weekly windows."
+  }
+]
